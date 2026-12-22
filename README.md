@@ -2,9 +2,11 @@
 
 A neighborhood tool-sharing demo where neighbors can rent useful equipment, collect income from idle items, and keep borrowing local.
 
-## Live demo
+## Browser preview
 
-https://mospat-afk.github.io/ToolShare-BW/
+[Open the rendered demo](https://htmlpreview.github.io/?https://github.com/mospat-afk/ToolShare-BW/blob/main/index.html)
+
+For official GitHub Pages hosting, enable **Settings → Pages → Build and deployment → GitHub Actions**. The included workflow then publishes the app at https://mospat-afk.github.io/ToolShare-BW/.
 
 ## Download
 
