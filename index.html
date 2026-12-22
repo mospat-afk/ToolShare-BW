@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>Borrowed — Good tools. Better neighbors.</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      --ink: #1d2924;
+      --muted: #78827b;
+      --green: #2f684d;
+      --green-dark: #24543d;
+      --green-soft: #e9f0e9;
+      --paper: #f6f7f2;
+      --white: #fff;
+      --line: #e9ece5;
+      --shadow: 0 16px 48px rgba(34, 54, 41, .11);
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 0 34px; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; align-items: center; gap: 10px; font: 800 21px var(--display); letter-spacing: -1px; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: #fff; background: var(--green); border-radius: 11px; }
+    .brand-mark svg { width: 20px; height: 20px; }
+    .nav { display: flex; align-items: center; gap: 34px; margin-left: 35px; color: #58635c; font-size: 13px; font-weight: 600; }
+    .nav a:hover { color: var(--green); }
+    .top-actions { display: flex; align-items: center; gap: 14px; }
+    .location-pill { border: 0; background: transparent; color: #46534b; display: flex; align-items: center; gap: 7px; padding: 10px 0; font-size: 13px; font-weight: 600; }
+    .location-pill svg { color: var(--green); }
+    .divider { height: 22px; width: 1px; background: #dfe4dc; }
+    .avatar { width: 36px; height: 36px; display: grid; place-items: center; background: #e4d8c6; border-radius: 50%; color: #654f3b; font-size: 12px; font-weight: 700; }
+    .download-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 12px; border: 1px solid #dfe6dc; border-radius: 9px; color: var(--green); background: rgba(255,255,255,.62); font-size: 11px; font-weight: 700; transition: .18s ease; }
+    .download-link:hover { border-color: #b6cbbb; background: white; transform: translateY(-1px); }
+    .button { border: 0; border-radius: 9px; font-weight: 700; transition: .18s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { padding: 12px 17px; color: white; background: var(--green); box-shadow: 0 5px 12px rgba(47,104,77,.14); font-size: 12px; }
+    .button-primary:hover { background: var(--green-dark); }
+    .hero { display: grid; grid-template-columns: 1.06fr .94fr; min-height: 390px; margin: 16px 0 43px; overflow: hidden; border-radius: 21px; background: #e8eee6; }
+    .hero-copy { align-self: center; padding: 48px 25px 48px 56px; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 1.45px; text-transform: uppercase; }
+    h1 { max-width: 475px; margin: 14px 0 13px; font: 800 clamp(38px, 4vw, 55px)/1.08 var(--display); letter-spacing: -2.7px; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy > p { max-width: 405px; color: #69756e; font-size: 14px; line-height: 1.75; margin: 0; }
+    .search-panel { max-width: 524px; margin-top: 25px; padding: 8px; display: flex; align-items: center; gap: 5px; background: white; border: 1px solid rgba(47,104,77,.08); border-radius: 12px; box-shadow: 0 8px 24px rgba(40,66,47,.07); }
+    .search-field { display: flex; flex: 1; align-items: center; min-width: 0; gap: 10px; padding: 5px 10px; }
+    .search-field svg { flex: 0 0 auto; color: var(--green); }
+    .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 12px; }
+    .search-field input::placeholder { color: #98a19b; }
+    .search-separator { height: 27px; width: 1px; background: var(--line); }
+    .search-button { height: 42px; width: 45px; flex: 0 0 auto; display: grid; place-items: center; color: white; background: var(--green); border: 0; border-radius: 9px; }
+    .search-button:hover { background: var(--green-dark); }
+    .hero-meta { margin-top: 15px; display: flex; align-items: center; gap: 14px; color: #748078; font-size: 10px; }
+    .meta-check { display: inline-flex; align-items: center; gap: 5px; }
+    .meta-check svg { color: var(--green); }
+    .hero-art { min-height: 390px; position: relative; overflow: hidden; }
+    .hero-photo { position: absolute; inset: 18px 17px 18px 0; background: linear-gradient(180deg,rgba(18,30,22,.02),rgba(18,30,22,.06)); background-position: center; background-size: cover; border-radius: 16px; }
+    .float-card { position: absolute; left: 21px; bottom: 40px; padding: 15px 17px; display: flex; align-items: center; gap: 11px; background: white; border-radius: 12px; box-shadow: var(--shadow); }
+    .float-icon { width: 35px; height: 35px; display: grid; place-items: center; border-radius: 10px; color: var(--green); background: var(--green-soft); }
+    .float-card strong { display: block; font: 800 17px var(--display); letter-spacing: -.5px; }
+    .float-card span { display: block; margin-top: 2px; color: var(--muted); font-size: 10px; }
+    .float-rating { position: absolute; top: 38px; right: 37px; padding: 10px 13px; display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,.95); border-radius: 10px; box-shadow: 0 8px 22px #1c33241c; color: var(--ink); font-size: 11px; font-weight: 700; }
+    .star { color: #efa94c; }
+    .listing-section { padding-bottom: 65px; }
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 21px; }
+    h2 { margin: 7px 0 0; font: 800 25px var(--display); letter-spacing: -1px; }
+    .subheading { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .sort-wrap { display: flex; align-items: center; gap: 9px; color: #818a83; font-size: 11px; }
+    .sort-wrap select { padding: 9px 28px 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: #4a574e; font-size: 11px; outline: none; }
+    .category-row { display: flex; align-items: center; gap: 8px; margin-bottom: 22px; overflow-x: auto; scrollbar-width: none; }
+    .category-row::-webkit-scrollbar { display: none; }
+    .category { white-space: nowrap; padding: 9px 14px; border: 1px solid #e5e9e1; border-radius: 999px; background: transparent; color: #647067; font-size: 11px; font-weight: 600; transition: .15s ease; }
+    .category:hover, .category.active { border-color: var(--green); color: white; background: var(--green); }
+    .category svg { vertical-align: -3px; margin-right: 5px; }
+    .listing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .listing-card { min-width: 0; overflow: hidden; border: 1px solid #eaede7; border-radius: 13px; background: #fff; transition: transform .2s, box-shadow .2s; }
+    .listing-card:hover { transform: translateY(-3px); box-shadow: 0 13px 30px rgba(33,53,39,.08); }
+    .card-photo { height: 174px; position: relative; background: #e5e8e1 center/cover no-repeat; }
+    .condition { position: absolute; top: 11px; left: 11px; padding: 6px 9px; color: #395943; background: rgba(255,255,255,.92); border-radius: 999px; font-size: 9px; font-weight: 700; }
+    .save-button { position: absolute; top: 9px; right: 10px; width: 31px; height: 31px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #48564c; }
+    .save-button:hover, .save-button.saved { color: #c65a51; }
+    .save-button.saved svg { fill: currentColor; }
+    .card-content { padding: 14px 14px 13px; }
+    .card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .card-title { margin: 0; font: 700 14px var(--display); letter-spacing: -.35px; }
+    .rating { flex: 0 0 auto; color: #667168; font-size: 10px; }
+    .rating .star { margin-right: 3px; }
+    .card-location { display: flex; align-items: center; gap: 4px; margin-top: 6px; color: #929a94; font-size: 10px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1px solid #f0f1ed; }
+    .price { color: var(--ink); font: 800 16px var(--display); letter-spacing: -.5px; }
+    .price small { color: #89928b; font: 500 10px var(--sans); letter-spacing: 0; }
+    .card-rent { padding: 8px 11px; border: 0; border-radius: 7px; color: var(--green); background: var(--green-soft); font-size: 10px; font-weight: 700; }
+    .card-rent:hover { color: #fff; background: var(--green); }
+    .empty-state { grid-column: 1/-1; padding: 50px 20px; text-align: center; color: var(--muted); border: 1px dashed #dfe4dc; border-radius: 13px; background: #fff; }
+    .empty-state strong { display: block; margin-bottom: 5px; color: var(--ink); font: 700 16px var(--display); }
+    .how-section { padding: 48px 0 57px; background: #eef2eb; }
+    .how-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 60px; }
+    .how-inner h2 { font-size: 27px; }
+    .how-inner > div:first-child p { max-width: 320px; color: #748078; font-size: 12px; line-height: 1.7; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-number { width: 31px; height: 31px; display: grid; place-items: center; color: var(--green); background: #fff; border-radius: 10px; font: 800 12px var(--display); }
+    .steps h3 { margin: 12px 0 5px; font: 700 13px var(--display); }
+    .steps p { margin: 0; color: #7d8880; font-size: 10px; line-height: 1.6; }
+    footer { padding: 22px 0; color: #8a938c; font-size: 10px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+    .footer-brand { color: var(--ink); font: 800 13px var(--display); }
+    .toast { position: fixed; z-index: 20; left: 50%; bottom: 24px; padding: 12px 17px; color: white; background: #243d2e; border-radius: 9px; box-shadow: var(--shadow); font-size: 12px; opacity: 0; pointer-events: none; transform: translate(-50%, 12px); transition: .2s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    dialog { width: min(460px, calc(100% - 28px)); max-height: min(90vh, 760px); padding: 0; overflow: auto; border: 0; border-radius: 17px; color: var(--ink); box-shadow: 0 25px 90px #1c2a2040; }
+    dialog::backdrop { background: rgba(22,34,26,.48); backdrop-filter: blur(3px); }
+    .modal-head { padding: 23px 24px 17px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; }
+    .modal-head h2 { margin: 0; font-size: 20px; }
+    .modal-head p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+    .close-button { width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #657168; background: #f1f3ee; }
+    .modal-body { padding: 19px 24px 23px; }
+    .booking-item { display: flex; align-items: center; gap: 13px; margin-bottom: 20px; padding: 10px; border-radius: 10px; background: #f5f7f2; }
+    .booking-item img { width: 62px; height: 56px; object-fit: cover; border-radius: 7px; }
+    .booking-item strong { display: block; font: 700 13px var(--display); }
+    .booking-item span { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field-label { display: block; margin: 13px 0 6px; color: #4e5b52; font-size: 10px; font-weight: 700; }
+    .form-control { width: 100%; min-height: 40px; padding: 10px 11px; border: 1px solid #e2e7df; border-radius: 8px; outline: none; background: white; color: var(--ink); font-size: 11px; }
+    .form-control:focus { border-color: #75a088; box-shadow: 0 0 0 3px #2f684d14; }
+    .cost-box { margin-top: 17px; padding: 13px 0 4px; border-top: 1px solid var(--line); }
+    .cost-line { display: flex; justify-content: space-between; margin: 7px 0; color: #718078; font-size: 11px; }
+    .cost-line.total { margin-top: 12px; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .cost-line.deposit { color: #718078; }
+    .full-button { width: 100%; margin-top: 14px; padding: 13px; font-size: 12px; }
+    .deposit-note { margin: 10px 0 0; color: #929b93; text-align: center; font-size: 9px; line-height: 1.5; }
+    .success-state { padding: 35px 27px 30px; text-align: center; }
+    .success-icon { width: 51px; height: 51px; margin: 0 auto 15px; display: grid; place-items: center; border-radius: 50%; color: var(--green); background: var(--green-soft); }
+    .success-state h2 { margin: 0 0 8px; font-size: 22px; }
+    .success-state p { margin: 0 auto 20px; max-width: 300px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .add-form { padding-top: 3px; }
+    .condition-note { margin: 10px 0 0; padding: 10px; color: #77837a; background: #f5f7f2; border-radius: 8px; font-size: 10px; line-height: 1.5; }
+    @media (max-width: 950px) {
+      .shell { padding: 0 24px; }
+      .listing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-copy { padding-left: 36px; }
+      .nav { gap: 20px; margin-left: 5px; }
+      .hero { grid-template-columns: 1fr .8fr; }
+    }
+    @media (max-width: 680px) {
+      .shell { padding: 0 17px; }
+      .topbar { height: 68px; }
+      .nav, .location-pill, .divider { display: none; }
+      .top-actions { gap: 10px; }
+      .button-primary { padding: 10px 12px; font-size: 11px; }
+      .download-link { padding: 10px; }
+      .download-label { display: none; }
+      .hero { grid-template-columns: 1fr; margin-top: 8px; margin-bottom: 34px; }
+      .hero-copy { padding: 33px 23px 25px; }
+      h1 { max-width: 360px; font-size: 42px; }
+      .hero-copy > p { font-size: 13px; }
+      .hero-art { min-height: 225px; }
+      .hero-photo { inset: 0 12px 12px; border-radius: 12px; }
+      .float-card { left: 25px; bottom: 28px; padding: 10px 12px; }
+      .float-rating { top: 15px; right: 26px; }
+      .section-heading { align-items: flex-start; }
+      .sort-wrap { margin-top: 3px; }
+      .sort-wrap > span { display: none; }
+      h2 { font-size: 22px; }
+      .listing-grid { gap: 11px; }
+      .card-photo { height: 140px; }
+      .card-content { padding: 11px 10px; }
+      .card-title { font-size: 12px; }
+      .card-rent { padding: 7px 9px; }
+      .price { font-size: 14px; }
+      .how-inner { grid-template-columns: 1fr; gap: 25px; }
+      .steps { gap: 12px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 390px) {
+      .listing-grid { grid-template-columns: 1fr; }
+      .card-photo { height: 190px; }
+      .steps { grid-template-columns: 1fr; }
+      .hero-meta { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="Borrowed home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.5 6.5 17 4l3 3-2.5 2.5M4 20l5.2-1 9.3-9.3-4.2-4.2L5 14.8 4 20Z"/><path d="m12 7 5 5"/></svg>
+      </span>
+      borrowed
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#browse">Explore</a>
+      <a href="#how">How it works</a>
+      <a href="#how">Community</a>
+    </nav>
+    <div class="top-actions">
+      <button class="location-pill" id="locationButton" type="button" aria-label="Change neighborhood">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span id="currentNeighborhood">Brooklyn, NY</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 10 5 5 5-5"/></svg>
+      </button>
+      <span class="divider"></span>
+      <button class="avatar" id="savedButton" aria-label="Show saved items" title="Saved items">JD</button>
+      <a class="download-link" href="./ToolShare-BW-demo.zip" download="ToolShare-BW-demo.zip" aria-label="Download the ToolShare demo package">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 17v3h14v-3"/></svg>
+        <span class="download-label">Download demo</span>
+      </a>
+      <button class="button button-primary" id="listItemButton" type="button">+ List an item</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">The neighborhood tool library</div>
+        <h1 id="hero-title">Good tools.<br><em>Better neighbors.</em></h1>
+        <p>Borrow what you need from someone nearby. Lend what you own. A little more sharing goes a long way.</p>
+        <form class="search-panel" id="searchForm" role="search">
+          <label class="search-field">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="itemSearch" type="search" placeholder="What do you need?" aria-label="Search tools and equipment">
+          </label>
+          <span class="search-separator"></span>
+          <label class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <input id="areaSearch" type="search" placeholder="Neighborhood" aria-label="Search neighborhood" value="Brooklyn, NY">
+          </label>
+          <button class="search-button" type="submit" aria-label="Search listings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          </button>
+        </form>
+        <div class="hero-meta">
+          <span class="meta-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg> Every rental includes protection</span>
+          <span class="meta-check"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg> Keep it local, keep it simple</span>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Neighbors sharing tools">
+        <div class="hero-photo"></div>
+        <div class="float-rating"><span class="star">★</span> 4.9 <span style="font-weight:500;color:#89928b">from 2,400+ neighbors</span></div>
+        <div class="float-card">
+          <div class="float-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10M9 20v-6h6v6"/></svg></div>
+          <div><strong>$184 saved</strong><span>by your neighborhood this week</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell listing-section" id="browse">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Good things, close by</div>
+          <h2>Borrow around you</h2>
+          <p class="subheading" id="listingCount">Tools and gear from your neighbors</p>
+        </div>
+        <label class="sort-wrap"><span>Sort by</span>
+          <select id="sortSelect" aria-label="Sort listings">
+            <option value="recommended">Recommended</option>
+            <option value="price-low">Price: low to high</option>
+            <option value="distance">Nearest first</option>
+          </select>
+        </label>
+      </div>
+      <div class="category-row" role="group" aria-label="Filter by category">
+        <button class="category active" data-category="All" type="button">✳ &nbsp;All items</button>
+        <button class="category" data-category="Power tools" type="button">⚒ &nbsp;Power tools</button>
+        <button class="category" data-category="Garden" type="button">♧ &nbsp;Garden</button>
+        <button class="category" data-category="Home" type="button">⌂ &nbsp;Home</button>
+        <button class="category" data-category="Outdoors" type="button">♧ &nbsp;Outdoors</button>
+        <button class="category" data-category="Creative" type="button">✳ &nbsp;Creative</button>
+      </div>
+      <div class="listing-grid" id="listingGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="shell how-inner">
+        <div>
+          <div class="eyebrow">Sharing made easy</div>
+          <h2>More doing.<br>Less buying.</h2>
+          <p>Get the right thing for the job without paying full price or finding a place to store it.</p>
+        </div>
+        <div class="steps">
+          <article><span class="step-number">01</span><h3>Find your thing</h3><p>Search your neighborhood for the tool or gear you need.</p></article>
+          <article><span class="step-number">02</span><h3>Book with confidence</h3><p>Choose your dates. The refundable deposit is protected.</p></article>
+          <article><span class="step-number">03</span><h3>Pick up & get going</h3><p>Meet your neighbor, check the condition, and get to it.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <div class="footer-inner">
+      <a class="footer-brand" href="#">borrowed</a>
+      <span>A little less buying. A lot more borrowing.</span>
+      <span>Made for neighbors, with neighbors.</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="bookingDialog" aria-labelledby="bookingTitle">
+    <div id="bookingContent"></div>
+  </dialog>
+  <dialog id="addDialog" aria-labelledby="addTitle">
+    <div class="modal-head">
+      <div><h2 id="addTitle">Share something useful</h2><p>Give a good tool a second home.</p></div>
+      <button class="close-button" data-close="addDialog" aria-label="Close dialog">✕</button>
+    </div>
+    <form class="modal-body add-form" id="addForm">
+      <label class="field-label" for="newItemName">What are you lending?</label>
+      <input class="form-control" id="newItemName" name="name" required placeholder="e.g. Cordless drill">
+      <div class="form-row">
+        <div><label class="field-label" for="newItemCategory">Category</label>
+          <select class="form-control" id="newItemCategory" name="category">
+            <option>Power tools</option><option>Garden</option><option>Home</option><option>Outdoors</option><option>Creative</option>
+          </select>
+        </div>
+        <div><label class="field-label" for="newItemPrice">Daily price ($)</label>
+          <input class="form-control" id="newItemPrice" name="price" type="number" min="1" max="200" value="12" required>
+        </div>
+      </div>
+      <label class="field-label" for="newItemNeighborhood">Pickup neighborhood</label>
+      <input class="form-control" id="newItemNeighborhood" name="neighborhood" placeholder="e.g. Park Slope" required>
+      <p class="condition-note">Add a clear photo and condition details when you meet your renter. Your listing will appear in the neighborhood browse.</p>
+      <button class="button button-primary full-button" type="submit">Publish my listing</button>
+    </form>
+  </dialog>
+  <script>
+    const listings = [
+      { id: 1, name: "Makita Cordless Drill", category: "Power tools", price: 12, deposit: 40, neighborhood: "Park Slope", distance: .3, rating: "4.9", owner: "Alex", condition: "Like new", image: "drill", description: "18V cordless drill with two batteries, charger, and a set of bits. Ready for your next project." },
+      { id: 2, name: "Power Washer", category: "Garden", price: 18, deposit: 60, neighborhood: "Carroll Gardens", distance: .6, rating: "5.0", owner: "Maya", condition: "Great condition", image: "washer", description: "Electric pressure washer, perfect for patios, garden furniture, and a freshen-up." },
+      { id: 3, name: "Extension Ladder · 20ft", category: "Home", price: 15, deposit: 50, neighborhood: "Gowanus", distance: .8, rating: "4.8", owner: "Chris", condition: "Well cared for", image: "ladder", description: "Sturdy aluminum extension ladder. Lightweight, clean, and easy to transport." },
+      { id: 4, name: "Weekend Camping Kit", category: "Outdoors", price: 22, deposit: 75, neighborhood: "Prospect Heights", distance: 1.1, rating: "5.0", owner: "Sam", condition: "Like new", image: "tent", description: "Two-person tent, sleeping bags, and compact camp stove. Just bring your sense of adventure." },
+      { id: 5, name: "Singer Sewing Machine", category: "Creative", price: 14, deposit: 45, neighborhood: "Fort Greene", distance: 1.4, rating: "4.9", owner: "Jules", condition: "Great condition", image: "sewing", description: "Easy-to-use sewing machine with foot pedal and starter thread set. Great for repairs and projects." },
+      { id: 6, name: "Hedge Trimmer", category: "Garden", price: 10, deposit: 30, neighborhood: "Windsor Terrace", distance: 1.8, rating: "4.7", owner: "Dee", condition: "Well cared for", image: "plant", description: "Lightweight electric trimmer for keeping hedges neat. Extension cord included." },
+      { id: 7, name: "Circular Saw", category: "Power tools", price: 16, deposit: 55, neighborhood: "Boerum Hill", distance: 1.2, rating: "4.9", owner: "Ravi", condition: "Like new", image: "saw", description: "Reliable circular saw with a fresh blade and safety guide. Great for weekend woodworking." },
+      { id: 8, name: "Portable Projector", category: "Home", price: 20, deposit: 50, neighborhood: "Cobble Hill", distance: 1.5, rating: "4.8", owner: "Nina", condition: "Great condition", image: "projector", description: "Bring movie night anywhere. Compact projector with HDMI cable and carry case." }
+    ];
+    const artwork = {
+      drill: ["#e6ecdf", "#c3d6c6", '<path d="M252 170h137a22 22 0 0 1 22 22v47h-80l-30 42h-42l17-42h-24z" fill="#426d55"/><path d="M331 281h46l-17 83h-44z" fill="#d39a55"/><path d="M407 190h55v15h-55z" fill="#c2c9bc"/><rect x="273" y="185" width="56" height="17" rx="8" fill="#9ebba1"/><circle cx="358" cy="219" r="13" fill="#dbe4d7"/><path d="M317 361h57" stroke="#4e6655" stroke-width="8" stroke-linecap="round"/>'],
+      washer: ["#e3ece5", "#b8d1c5", '<rect x="252" y="172" width="148" height="127" rx="16" fill="#4a7861"/><rect x="273" y="190" width="79" height="49" rx="7" fill="#c7d9ca"/><path d="M400 204h44v73h-26" fill="none" stroke="#3b5f4b" stroke-width="12"/><path d="M276 300h125" stroke="#3b5f4b" stroke-width="13"/><circle cx="286" cy="324" r="24" fill="#364b3c"/><circle cx="286" cy="324" r="10" fill="#d8dfd3"/><circle cx="386" cy="324" r="24" fill="#364b3c"/><circle cx="386" cy="324" r="10" fill="#d8dfd3"/><path d="M410 183 461 145" stroke="#c38a53" stroke-width="9" stroke-linecap="round"/>'],
+      ladder: ["#e9e9dc", "#d4d1b3", '<path d="m275 348 63-201M372 350l-50-203" stroke="#72836f" stroke-width="17" stroke-linecap="round"/><path d="m292 292 68 17m-53-66 66 16m-56-65 61 14m-44-60 54 11" stroke="#b48b55" stroke-width="10" stroke-linecap="round"/><path d="m267 354 112 4" stroke="#667565" stroke-width="10" stroke-linecap="round"/>'],
+      tent: ["#e6ebdf", "#bccdbb", '<path d="m208 334 108-172 118 172z" fill="#d99c57"/><path d="m316 162 118 172h-118z" fill="#6c8c69"/><path d="m291 334 26-86 30 86z" fill="#344b3b"/><path d="M208 334h226" stroke="#685943" stroke-width="9" stroke-linecap="round"/><path d="m252 325 65-150 69 150" fill="none" stroke="#f0c98e" stroke-width="5"/>'],
+      sewing: ["#ece8df", "#d9cec0", '<path d="M249 259h162v81H249z" rx="15" fill="#f7f4ed"/><path d="M273 256v-52a42 42 0 0 1 42-42h31a38 38 0 0 1 38 38v57h-47v-45h-33v45z" fill="#567761"/><path d="M311 207h47v43h-47z" fill="#f4f0e5"/><path d="M334 250v61" stroke="#bd925d" stroke-width="5"/><path d="M266 311h131" stroke="#526d59" stroke-width="9" stroke-linecap="round"/><circle cx="389" cy="292" r="10" fill="#d6a86f"/>'],
+      plant: ["#e6eee0", "#c4d6be", '<path d="M321 336c-8-73-4-128 8-186" stroke="#53775a" stroke-width="12" stroke-linecap="round"/><path d="M326 223c-77 7-95-33-83-67 41-4 78 21 83 67m3-36c14-67 57-79 88-62-8 43-42 68-88 62m-4 104c-59-5-77-37-65-66 34 1 64 25 65 66m5-54c16-54 52-63 76-47-10 34-40 54-76 47" fill="#739476"/><path d="M274 337h107l-14 40h-79z" fill="#c47f58"/><path d="M265 338h124" stroke="#e0b78b" stroke-width="8"/>'],
+      saw: ["#ece9df", "#d2ceb9", '<path d="M248 229h174l-18 83H267z" fill="#4d7359"/><circle cx="327" cy="311" r="59" fill="#d5d9cd"/><circle cx="327" cy="311" r="43" fill="#667d67"/><circle cx="327" cy="311" r="13" fill="#e2e4d8"/><path d="m286 270 82 82m-80 0 79-80m-100-15h25m91 0h26" stroke="#e3e5d9" stroke-width="5"/><path d="M367 210h48v24h-48z" fill="#c88f56"/><path d="M278 225v-35h80v35" fill="none" stroke="#8ba58b" stroke-width="10" stroke-linejoin="round"/>'],
+      projector: ["#e8e9e2", "#c8cec5", '<rect x="243" y="207" width="177" height="115" rx="24" fill="#455b4d"/><rect x="258" y="220" width="99" height="86" rx="14" fill="#66806c"/><circle cx="385" cy="264" r="35" fill="#d5dfd1"/><circle cx="385" cy="264" r="23" fill="#96b89a"/><circle cx="385" cy="264" r="11" fill="#e7eddf"/><path d="M274 336h113m-84-15-9 22m65-22 9 22" stroke="#4f6554" stroke-width="8" stroke-linecap="round"/>'],
+      workshop: ["#dce4d9", "#b8c8b7", '<path d="M80 300h480v84H80z" fill="#9d7958"/><path d="M120 300V157l106-72 105 72v143" fill="#e8e6d9"/><path d="m111 162 115-82 116 82" fill="none" stroke="#59765f" stroke-width="19" stroke-linejoin="round"/><rect x="154" y="190" width="52" height="68" rx="5" fill="#adc2a9"/><rect x="247" y="190" width="58" height="110" rx="5" fill="#c8d3c3"/><path d="M365 274h149M391 248v53m83-53v53" stroke="#6b795f" stroke-width="11"/><path d="M427 214h58v44h-58z" fill="#c17d51"/><path d="M431 215v-52h50v52" fill="#53765a"/><path d="M435 164h42" stroke="#d7a268" stroke-width="9" stroke-linecap="round"/>']
+    };
+    const imageUrl = (id) => {
+      const [background, accent, item] = artwork[id] || artwork.drill;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="${background}"/><stop offset="1" stop-color="${accent}"/></linearGradient></defs><rect width="640" height="420" fill="url(#g)"/><circle cx="520" cy="86" r="120" fill="#fff" opacity=".19"/><circle cx="98" cy="70" r="50" fill="#fff" opacity=".14"/><path d="M0 338q155-36 320 0t320 0v82H0z" fill="#73866f" opacity=".17"/><path d="M56 366h528" stroke="#65765f" stroke-width="3" opacity=".18"/><g stroke-linejoin="round" stroke-linecap="round">${item}</g><path d="M0 388h640" stroke="#fff" stroke-width="2" opacity=".3"/></svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    };
+    document.querySelector(".hero-photo").style.backgroundImage = `linear-gradient(180deg,rgba(18,30,22,.02),rgba(18,30,22,.06)),url("${imageUrl("workshop")}")`;
+    const favorites = new Set();
+    let activeCategory = "All";
+    let showFavorites = false;
+    const grid = document.getElementById("listingGrid");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function visibleListings() {
+      const query = document.getElementById("itemSearch").value.trim().toLowerCase();
+      const area = document.getElementById("areaSearch").value.trim().toLowerCase();
+      let result = listings.filter((item) => {
+        const matchesText = !query || `${item.name} ${item.category} ${item.neighborhood} ${item.description}`.toLowerCase().includes(query);
+        const matchesArea = !area || item.neighborhood.toLowerCase().includes(area.split(",")[0]) || area.includes("brooklyn") || item.neighborhood.toLowerCase().includes(area);
+        return matchesText && matchesArea && (activeCategory === "All" || item.category === activeCategory) && (!showFavorites || favorites.has(item.id));
+      });
+      const sort = document.getElementById("sortSelect").value;
+      if (sort === "price-low") result = result.sort((a, b) => a.price - b.price);
+      if (sort === "distance") result = result.sort((a, b) => a.distance - b.distance);
+      return result;
+    }
+
+    function renderListings() {
+      const result = visibleListings();
+      document.getElementById("listingCount").textContent = showFavorites
+        ? `${result.length} saved ${result.length === 1 ? "item" : "items"}`
+        : `${result.length} neighbor ${result.length === 1 ? "listing" : "listings"} nearby`;
+      if (!result.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>${showFavorites ? "No saved items yet" : "No tools found just yet"}</strong>${showFavorites ? "Tap the heart on a listing to save it for later." : "Try another search or choose a different category."}</div>`;
+        return;
+      }
+      grid.innerHTML = result.map((item) => `
+        <article class="listing-card">
+          <div class="card-photo" role="img" aria-label="${item.name}" style="background-image:url('${imageUrl(item.image)}')">
+            <span class="condition">${item.condition}</span>
+            <button class="save-button ${favorites.has(item.id) ? "saved" : ""}" type="button" data-save="${item.id}" aria-label="${favorites.has(item.id) ? "Remove saved item" : "Save item"}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg>
+            </button>
+          </div>
+          <div class="card-content">
+            <div class="card-title-row"><h3 class="card-title">${item.name}</h3><span class="rating"><span class="star">★</span>${item.rating}</span></div>
+            <div class="card-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>${item.neighborhood} · ${item.distance} mi away</div>
+            <div class="card-footer"><div class="price">$${item.price}<small> / day</small></div><button class="card-rent" data-rent="${item.id}" type="button">Rent this</button></div>
+          </div>
+        </article>`).join("");
+    }
+
+    function openBooking(item) {
+      const today = new Date();
+      const dateString = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      document.getElementById("bookingContent").innerHTML = `
+        <div class="modal-head">
+          <div><h2 id="bookingTitle">Book your borrow</h2><p>Coordinate pickup directly with your neighbor.</p></div>
+          <button class="close-button" data-close="bookingDialog" aria-label="Close dialog">✕</button>
+        </div>
+        <form class="modal-body" id="bookingForm">
+          <div class="booking-item"><img src="${imageUrl(item.image)}" alt="${item.name}"><div><strong>${item.name}</strong><span>${item.neighborhood} · shared by ${item.owner}</span></div></div>
+          <div class="form-row">
+            <div><label class="field-label" for="bookingDate">Pickup date</label><input class="form-control" id="bookingDate" type="date" min="${dateString}" value="${dateString}" required></div>
+            <div><label class="field-label" for="bookingDays">Rental length</label><select class="form-control" id="bookingDays"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="5">5 days</option><option value="7">1 week</option></select></div>
+          </div>
+          <label class="field-label" for="pickupTime">Pickup time</label>
+          <select class="form-control" id="pickupTime"><option>Morning · 9am–12pm</option><option>Afternoon · 12pm–4pm</option><option>Evening · 4pm–7pm</option></select>
+          <div class="cost-box">
+            <div class="cost-line"><span>$${item.price} × <span id="dayCount">1</span> day<span id="pluralSuffix"></span></span><span id="rentalCost">$${item.price}</span></div>
+            <div class="cost-line deposit"><span>Refundable security deposit</span><span>$${item.deposit}</span></div>
+            <div class="cost-line total"><span>Due today</span><span id="totalCost">$${item.price + item.deposit}</span></div>
+          </div>
+          <button class="button button-primary full-button" type="submit">Request to borrow · $<span id="buttonCost">${item.price + item.deposit}</span></button>
+          <p class="deposit-note">Your $${item.deposit} deposit is fully refundable when the item is returned in good condition.</p>
+        </form>`;
+      const form = document.getElementById("bookingForm");
+      const days = document.getElementById("bookingDays");
+      days.addEventListener("change", () => {
+        const count = Number(days.value);
+        const rental = item.price * count;
+        const total = rental + item.deposit;
+        document.getElementById("dayCount").textContent = count;
+        document.getElementById("pluralSuffix").textContent = count === 1 ? "" : "s";
+        document.getElementById("rentalCost").textContent = `$${rental}`;
+        document.getElementById("totalCost").textContent = `$${total}`;
+        document.getElementById("buttonCost").textContent = total;
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const date = new Date(document.getElementById("bookingDate").value + "T12:00:00");
+        const formattedDate = date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        const duration = Number(days.value);
+        document.getElementById("bookingContent").innerHTML = `
+          <div class="success-state">
+            <div class="success-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m5 12 4 4L19 6"/></svg></div>
+            <h2>Request sent!</h2>
+            <p>${item.owner} will confirm your ${item.name} pickup for ${formattedDate}. Your neighbor will message you to coordinate the handoff.</p>
+            <button class="button button-primary full-button" data-close="bookingDialog" type="button">Lovely, thanks</button>
+          </div>`;
+      }, { once: true });
+      document.getElementById("bookingDialog").showModal();
+    }
+
+    grid.addEventListener("click", (event) => {
+      const save = event.target.closest("[data-save]");
+      if (save) {
+        const id = Number(save.dataset.save);
+        if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+        renderListings();
+        return;
+      }
+      const rent = event.target.closest("[data-rent]");
+      if (rent) openBooking(listings.find((item) => item.id === Number(rent.dataset.rent)));
+    });
+    document.querySelector(".category-row").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-category]");
+      if (!button) return;
+      activeCategory = button.dataset.category;
+      document.querySelectorAll(".category").forEach((chip) => chip.classList.toggle("active", chip === button));
+      showFavorites = false;
+      document.getElementById("savedButton").style.background = "#e4d8c6";
+      renderListings();
+    });
+    document.getElementById("searchForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      showFavorites = false;
+      document.getElementById("savedButton").style.background = "#e4d8c6";
+      renderListings();
+      document.getElementById("browse").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("itemSearch").addEventListener("input", renderListings);
+    document.getElementById("areaSearch").addEventListener("input", renderListings);
+    document.getElementById("sortSelect").addEventListener("change", renderListings);
+    document.getElementById("savedButton").addEventListener("click", () => {
+      showFavorites = !showFavorites;
+      document.getElementById("savedButton").style.background = showFavorites ? "#f4dedd" : "#e4d8c6";
+      document.getElementById("savedButton").style.color = showFavorites ? "#a9433b" : "#654f3b";
+      renderListings();
+      document.getElementById("browse").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("locationButton").addEventListener("click", () => {
+      const area = window.prompt("Which neighborhood should we look in?", document.getElementById("currentNeighborhood").textContent);
+      if (area === null) return;
+      const normalized = area.trim();
+      if (!normalized) { showToast("Enter a neighborhood to search."); return; }
+      document.getElementById("currentNeighborhood").textContent = normalized;
+      document.getElementById("areaSearch").value = normalized;
+      renderListings();
+      showToast(`Showing tools near ${normalized}`);
+    });
+    document.getElementById("listItemButton").addEventListener("click", () => document.getElementById("addDialog").showModal());
+    document.getElementById("addForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const neighborhood = data.get("neighborhood").trim();
+      const item = {
+        id: Date.now(), name: data.get("name").trim(), category: data.get("category"), price: Number(data.get("price")),
+        deposit: Math.max(20, Number(data.get("price")) * 3), neighborhood, distance: .2, rating: "New", owner: "You",
+        condition: "Condition photos at pickup", image: "drill",
+        description: "A useful item shared by a neighbor."
+      };
+      listings.unshift(item);
+      document.getElementById("areaSearch").value = "";
+      document.getElementById("itemSearch").value = "";
+      activeCategory = "All";
+      showFavorites = false;
+      document.querySelectorAll(".category").forEach((chip) => chip.classList.toggle("active", chip.dataset.category === "All"));
+      renderListings();
+      document.getElementById("addDialog").close();
+      event.currentTarget.reset();
+      document.getElementById("browse").scrollIntoView({ behavior: "smooth" });
+      showToast("Your listing is live in the neighborhood!");
+    });
+    document.addEventListener("click", (event) => {
+      const close = event.target.closest("[data-close]");
+      if (close) document.getElementById(close.dataset.close).close();
+    });
+    for (const dialog of document.querySelectorAll("dialog")) {
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+    renderListings();
+  </script>
+</body>
+</html>
